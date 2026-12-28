@@ -1,0 +1,57 @@
+{
+  "name": "dsh-image-annotator",
+  "version": "0.1.2",
+  "description": "Annotate and edit chat images in place: pen, highlight, rectangle, ellipse, arrow and text, with undo, redo, copy and full-resolution PNG export. Double-click any chat image to open it, or right-click and pick the menu row.",
+  "license": "MIT",
+  "author": "bobo",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "image",
+    "annotation",
+    "markup"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhaoqibo9-sudo/dsh-image-annotator.git"
+  },
+  "homepage": "https://github.com/zhaoqibo9-sudo/dsh-image-annotator#readme",
+  "bugs": {
+    "url": "https://github.com/zhaoqibo9-sudo/dsh-image-annotator/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}
